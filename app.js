@@ -1,6 +1,7 @@
 const NOKKEL = "prep-v1";
 let S = { personer: 2, ok: {}, dato: {}, egne: {} };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(NOKKEL)) || {}); } catch {}
+S.personer = Math.min(8, Math.max(1, S.personer));
 const lagre = () => { try { localStorage.setItem(NOKKEL, JSON.stringify(S)); } catch {} };
 
 const nav = document.querySelector(".faner"), panel = document.getElementById("panel");
@@ -46,17 +47,21 @@ function vis() {
   panel.replaceChildren(...(aktiv === "oversikt" ? oversikt() : tema(FANER.find(f => f.id === aktiv))));
 }
 
+// Rad med 1 til 8 der man krysser av antall personer i huset.
+function personvalg() {
+  return el("fieldset", { class: "personer" }, el("legend", {}, "Hvor mange er dere?"),
+    el("div", {}, ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => el("label", {},
+      el("input", { type: "radio", name: "personer", value: n, checked: S.personer === n, onchange: () => {
+        S.personer = n; lagre(); vis(); panel.querySelector(".personer :checked").focus();
+      } }), el("span", {}, String(n))))));
+}
+
 function oversikt() {
   const sum = FANER.map(antall).reduce((a, b) => [a[0] + b[0], a[1] + b[1]]);
-  const endre = d => { S.personer = Math.min(12, Math.max(1, S.personer + d)); lagre(); vis(); document.getElementById(d > 0 ? "flere" : "faerre").focus(); };
   const datoer = FANER.flatMap(f => punkter(f).filter(p => S.dato[p.id]).map(p => ({ f, p, d: S.dato[p.id] }))).sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 5);
   return [
     el("h2", {}, `${sum[0]} av ${sum[1]} på plass`),
-    el("div", { class: "personer" }, el("span", {}, "Personer i huset"),
-      el("div", { class: "teller" },
-        el("button", { type: "button", id: "faerre", "aria-label": "Færre personer", onclick: () => endre(-1) }, "−"),
-        el("output", { "aria-live": "polite" }, String(S.personer)),
-        el("button", { type: "button", id: "flere", "aria-label": "Flere personer", onclick: () => endre(1) }, "+"))),
+    personvalg(),
     el("ul", { class: "status" }, ...FANER.map(f => {
       const [a, b] = antall(f);
       return el("li", {}, el("a", { href: "#" + f.id }, el("b", {}, f.navn), el("span", {}, `${a} av ${b}`),
@@ -89,6 +94,7 @@ function tema(f) {
   return [
     el("h2", {}, f.navn, " ", el("small", {}, `${a} av ${b}`)),
     el("p", { class: "ingress" }, fyll(f.ingress)),
+    f.personer ? personvalg() : null,
     f.merk ? el("p", { class: "merk" }, f.merk) : null,
     el("ul", { class: "punkter" }, ...punkter(f).map(p => punkt(f, p))),
     el("form", { class: "ny", onsubmit: e => {

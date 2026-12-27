@@ -1,6 +1,7 @@
 // Alt innhold på siden. Ny fane: legg til et objekt. Nytt punkt: legg til en linje i punkter.
 // id må være unik og bør ikke endres, for avkryssingen lagres på den.
 // dato: true gir felt for utløpsdato. tips: true betyr at punktet er et eget forslag, ikke myndighetenes råd.
+// personer: true på en fane viser valget av antall personer der.
 // {vann}, {personer} og {måltider} regnes ut fra antall personer.
 const FANER = [
   { id: "medisiner", navn: "Medisiner",
@@ -15,7 +16,7 @@ const FANER = [
       { id: "med-term", navn: "Febertermometer", tekst: "Med ekstra batteri.", tips: true }
     ],
     merk: "Jodtabletter skal bare tas når myndighetene gir beskjed om det. Følg doseringen i pakningen." },
-  { id: "mat", navn: "Mat",
+  { id: "mat", navn: "Mat", personer: true,
     ingress: "Nok mat til {personer} i en uke, omtrent {måltider} måltider. Velg mat dere liker, og bruk av lageret så det rullerer.",
     punkter: [
       { id: "mat-bror", navn: "Knekkebrød og kjeks", tekst: "Kan spises uten varme.", dato: true },
@@ -27,7 +28,7 @@ const FANER = [
       { id: "mat-dyr", navn: "Mat til kjæledyr", tekst: "For en uke, hvis dere har dyr.", dato: true },
       { id: "mat-apner", navn: "Boksåpner", tekst: "En som virker uten strøm.", tips: true }
     ] },
-  { id: "vann", navn: "Vann",
+  { id: "vann", navn: "Vann", personer: true,
     ingress: "Rundt 20 liter per person for en uke. For {personer} blir det {vann} liter.",
     punkter: [
       { id: "vann-lager", navn: "{vann} liter drikkevann", tekst: "Kaldt vann fra springen på rene flasker eller kanner." },
