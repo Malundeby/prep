@@ -1,0 +1,60 @@
+:root{color-scheme:light dark;--gronn:#123C34;--bg:#F5F8F6;--flate:#fff;--ink:#14231F;--mut:#53665F;--line:#D5DFDA;--akt:#123C34;--merk:#FFEBDC;--varsel:#A8420A}
+@media(prefers-color-scheme:dark){:root{--gronn:#0F332C;--bg:#0C1F1B;--flate:#14302A;--ink:#EEF5F2;--mut:#A9BFB8;--line:#2A4A42;--akt:#7FD1B9;--merk:#4A2C17;--varsel:#FFB385}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.inn{max-width:760px;margin:0 auto;padding:0 20px}
+header{background:var(--gronn);color:#fff;padding-top:22px}
+h1{margin:0;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+h1 small{font-size:14px;font-weight:700;letter-spacing:0;background:#FF8A3D;color:#2B1200;padding:3px 9px;border-radius:7px;vertical-align:5px;margin-left:4px}
+header p{margin:6px 0 16px;color:#C3D6D0}
+.faner{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.faner::-webkit-scrollbar{display:none}
+.faner button{flex:none;min-height:46px;padding:0 13px;border:0;border-bottom:4px solid transparent;background:none;color:#C3D6D0;font:inherit;font-weight:500;cursor:pointer}
+.faner [aria-selected=true]{color:#fff;font-weight:700;border-color:#FF8A3D}
+main.inn{padding-top:26px;padding-bottom:20px;outline:0}
+h2{margin:0 0 8px;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+h2 small{font-size:16px;font-weight:500;color:var(--mut);letter-spacing:0;white-space:nowrap}
+h3{margin:32px 0 6px;font-size:19px}
+.ingress{margin:0 0 18px;max-width:60ch}
+.merk{margin:0 0 18px;padding:13px 16px;background:var(--merk);border-radius:12px}
+.svak,footer{color:var(--mut)}
+.svak{margin:0}
+ul{list-style:none;margin:0;padding:0}
+b{font-weight:700}
+main ul{background:var(--flate);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+main li+li{border-top:1px solid var(--line)}
+.punkter li{display:flex;align-items:flex-start;gap:14px;padding:14px 16px}
+.punkter li>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.punkter label{display:block;cursor:pointer}
+.punkter label b,.punkter label span{display:block}
+.punkter label span{color:var(--mut);font-size:16px}
+.punkter em{display:inline-block;font-style:normal;font-size:14px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 7px;margin-top:5px}
+.punkter input[type=checkbox]{flex:none;width:26px;height:26px;margin:0;accent-color:var(--akt);cursor:pointer}
+.ok label b{color:var(--mut);font-weight:500}
+.punkter .dato{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:16px}
+input:not([type=checkbox]){font:inherit;font-size:16px;color:inherit;background:var(--flate);border:1px solid var(--mut);border-radius:10px;padding:8px 12px;min-height:44px}
+.fjern{border:0;background:none;color:var(--varsel);font:inherit;font-size:16px;min-height:44px;margin:-9px -8px -9px 0;padding:0 8px;cursor:pointer}
+.ny{display:flex;gap:10px;margin-top:14px}
+.ny input{flex:1;min-width:0}
+.knapp{flex:none;border:0;border-radius:10px;min-height:46px;padding:0 18px;background:var(--akt);color:var(--bg);font:inherit;font-weight:700;cursor:pointer}
+main>.knapp{margin-top:28px}
+main a{color:inherit;text-decoration:none}
+.status a,.utlop a,.numre a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:13px 16px}
+.status span,.utlop span{color:var(--mut)}
+.snart span,.ute span{color:var(--varsel);font-weight:700}
+progress{appearance:none;width:100%;height:6px;margin-top:6px;border:0;border-radius:3px;overflow:hidden;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--akt)}
+progress::-moz-progress-bar{background:var(--akt)}
+.personer{display:flex;align-items:center;justify-content:space-between;margin:14px 0 18px}
+.teller{display:flex;align-items:center;gap:6px}
+.teller button{width:46px;height:46px;border:1px solid var(--mut);border-radius:10px;background:var(--flate);color:inherit;font:inherit;font-size:22px;cursor:pointer}
+output{min-width:38px;text-align:center;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+footer{padding-top:24px!important;padding-bottom:44px!important;font-size:15px}
+footer p{margin:0 0 8px}
+footer a{color:inherit}
+:focus-visible{outline:3px solid #FF8A3D;outline-offset:2px}
+.faner button:focus-visible{outline-offset:-4px}
+main:focus-visible{outline:0}
+@media(hover:hover){main li a:hover{background:var(--bg)}}
+@media print{:root{--bg:#fff;--flate:#fff;--ink:#000;--mut:#333;--line:#bbb;--merk:#fff}header p,.faner,.ny,.fjern,footer{display:none}header{background:none;color:#000;padding:0}h1 small{display:none}main.inn{padding-top:10px}h2{margin-top:22px;break-after:avoid}li{break-inside:avoid}body{font-size:12pt}}
